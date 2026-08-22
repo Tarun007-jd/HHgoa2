@@ -3,29 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Voice RAG Goa</title>
+    <title>Voice RAG · HH Goa 2026</title>
+    <meta name="description" content="Voice-enabled Retrieval-Augmented Generation system. Speak a question in 15+ languages, get grounded answers from indexed passages." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/styles.css" />
   </head>
   <body>
+    <!-- Animated background orbs -->
+    <div class="bg-orbs" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
     <main class="shell">
       <header class="masthead">
-        <p class="brand">Voice RAG · Goa 2026</p>
-        <h1>Ask the knowledge base.</h1>
+        <div class="logo-row">
+          <div class="logo-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" x2="12" y1="19" y2="22"/>
+            </svg>
+          </div>
+          <p class="brand">Voice RAG · HH Goa 2026</p>
+        </div>
+        <h1>Ask anything from<br/><span class="gradient-text">the knowledge base.</span></h1>
         <p class="lede">
-          Speak in any of 15 languages. ElevenLabs transcribes, retrieval and
-          reranking answer straight from the indexed passages — no LLM, so every
-          answer is grounded in retrieved text.
+          Speak in any of 15 languages. Your voice is transcribed, passages are retrieved and
+          reranked from the indexed corpus — every answer is grounded in real text. No hallucination.
         </p>
         <p id="mode-note" class="mode-note">Checking retrieval mode…</p>
       </header>
 
-      <section class="card console">
+      <section class="card glass console" id="console-card">
         <div class="mic-row">
           <button type="button" id="btn-start" class="btn primary btn-mic">
             <span class="dot" aria-hidden="true"></span>
             <span id="mic-label">Start mic</span>
           </button>
-          <button type="button" id="btn-stop" class="btn" disabled>Stop</button>
+          <button type="button" id="btn-stop" class="btn btn-outline" disabled>Stop</button>
           <button type="button" id="btn-again" class="btn primary" hidden>
             Ask another question
           </button>
@@ -77,40 +96,36 @@
         <p class="hint">
           The mic stops after each question, so background sound cannot send a
           second one — press <strong>Ask another question</strong> to continue.
-          Auto-detect guesses the language from audio alone, and closely related
-          Indic languages are easy to confuse — spoken Gujarati is often heard as
-          Hindi. For an accurate transcript, pick your language in
-          <strong>Language</strong> before pressing Start mic; your choice is
-          remembered.
+          For accurate transcription, pick your language before pressing Start mic.
         </p>
       </section>
 
       <div class="results">
-        <div class="col">
-          <section class="card">
-            <h2>Answer</h2>
+        <div class="col main-col">
+          <section class="card glass">
+            <h2><span class="section-icon">💬</span> Answer</h2>
             <p id="answer" class="answer">Speak or type a question to begin.</p>
             <p id="meta" class="meta-line"></p>
           </section>
 
-          <section class="card">
-            <h2>Sources</h2>
+          <section class="card glass">
+            <h2><span class="section-icon">📚</span> Sources</h2>
             <div id="sources" class="sources">
               <p class="empty">No sources yet.</p>
             </div>
           </section>
         </div>
 
-        <aside class="col side">
-          <section class="card">
-            <h2>Live</h2>
+        <aside class="col side-col">
+          <section class="card glass">
+            <h2><span class="section-icon">🎙️</span> Live</h2>
             <p id="partial" class="transcript partial">—</p>
-            <h2 class="spaced">Transcript</h2>
+            <h2 class="spaced"><span class="section-icon">📝</span> Transcript</h2>
             <p id="transcript" class="transcript">—</p>
           </section>
 
-          <section class="card latency-card">
-            <h2>Latency</h2>
+          <section class="card glass latency-card">
+            <h2><span class="section-icon">⚡</span> Latency</h2>
             <p id="latency-hero" class="latency-hero">
               <span class="latency-value">—</span>
               <span class="latency-unit">ms RAG</span>
@@ -125,6 +140,10 @@
           </section>
         </aside>
       </div>
+
+      <footer class="site-footer">
+        <p>Built for HH Goa 2026 · Powered by MSMARCO-XI · <strong>#RAGInGoa</strong></p>
+      </footer>
     </main>
     <script type="module" src="/assets/app.js"></script>
   </body>
